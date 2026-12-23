@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Điểm danh ĐTC</title>
+<!-- Trang trung gian: chỉ để cài như app (biểu tượng, toàn màn hình). Không chứa dữ liệu.
+     App và dữ liệu nằm ở Apps Script + Google Drive của trường. -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f5a6e">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Điểm danh ĐTC">
+<style>
+html,body{margin:0;height:100%;background:#f4f7f9}
+iframe{border:0;display:block;width:100%;height:100vh;height:100dvh}
+#cho{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:16px system-ui,sans-serif;color:#1f5a6e;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="cho">Đang mở Điểm danh ĐTC…</div>
+<iframe id="app" title="Điểm danh – Giữ lớp (ĐTC)" src="https://script.google.com/macros/s/AKfycby9rKoHCS110oFpqZJ99CE4kmY4RxrYjBwTRn29EBQLTUx6iCahDgKmSx2T4fuU0PbF/exec" allow="clipboard-write; clipboard-read"></iframe>
+<script>
+var APP_URL = "https://script.google.com/macros/s/AKfycby9rKoHCS110oFpqZJ99CE4kmY4RxrYjBwTRn29EBQLTUx6iCahDgKmSx2T4fuU0PbF/exec";
+var NGUON_HOP_LE = /^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|google\.com)$/;
+document.getElementById("app").addEventListener("load", function () { var c = document.getElementById("cho"); if (c) c.remove(); });
+// App trong khung báo "tải lại" (sau khôi phục dữ liệu, đổi cấu hình…) -> tải lại cả trang này.
+addEventListener("message", function (e) {
+  if (!NGUON_HOP_LE.test(e.origin)) return;
+  if (e.data && e.data.spb === "taiLai") location.reload();
+});
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () { });
+</script>
+</body>
+</html>
